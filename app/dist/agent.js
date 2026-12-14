@@ -20,7 +20,7 @@ function configureModels() {
             modelId: process.env.LLAMA_MODEL,
         });
         models.setProvider(local);
-        console.log('llama base url: model:');
+        // console.log('llama base url: model:');
         return {
             models,
             model: { provider: local.id, modelId: local.getModels()[0].id },
@@ -31,7 +31,7 @@ function configureModels() {
             throw new Error("Set OPENAI_API_KEY to use OPENAI_MODEL.");
         }
         models.setProvider(openaiProvider());
-        console.log('openai model:');
+        // console.log('openai model:');
         return {
             models,
             model: { provider: "openai", modelId: process.env.OPENAI_MODEL },
@@ -47,7 +47,7 @@ function configureModels() {
         modelName: process.env.OLLAMA_MODEL_NAME,
     });
     models.setProvider(local);
-    console.log('default model:', local);
+    // console.log('default model:', local);
     return {
         models,
         model: { provider: local.id, modelId: local.getModels()[0].id },
@@ -55,7 +55,7 @@ function configureModels() {
 }
 export async function setupAgent(ui) {
     const { models, model } = configureModels();
-    console.log('DEBUG: model:', model);
+    // console.log('DEBUG: model:', model);
     const registry = createRegistry();
     registry.install(VisionExtension);
     registry.install(SystemPromptExtension);

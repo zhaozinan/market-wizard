@@ -61,6 +61,25 @@ npm run start
 
 ```
 market-wizard/
+├── app/                          # TypeScript Runtime (Pi Durable)
+│   ├── node_modules/             # ✅ npm packages (correct location)
+│   ├── dist/                     # Build output
+│   └── src/*.ts                  # TypeScript source files
+├── src/                          # Python Backend Scripts
+│   ├── processors/               # PDF/image processing
+│   ├── models/                   # LLM integrations
+│   ├── analyzers/, charts/, reports/, services/  # Future features
+├── .env/                         # ✅ Python virtual environment
+│   └── bin/activate
+├── requirements.txt              # Python dependencies ONLY
+├── app/package.json              # NPM dependencies (pi-durable, pi-ai)
+└── Documentation:
+    ├── README.md                 # Project overview
+    ├── WORKFLOW_DOCUMENTATION.md # Architecture docs
+    └── BUG_FIXES_SUMMARY.md      # Bug tracking
+
+```
+market-wizard/
 ├── app/                          # TypeScript runtime application
 │   ├── src/                      # Source TypeScript files
 │   │   ├── agent.ts              # Agent setup with Pi Durable (model config, tool extensions)
@@ -128,12 +147,30 @@ Edit the root `.env` file to configure:
 
 | File | Purpose |
 |------|---------|
-| `requirements.txt` | Core production dependencies (keep this) |
+| `requirements.txt` | **Python dependencies only** (aiohttp, pymupdf, etc.) - NO pi-durable! |
 | `requirements_phase1.txt` | ❌ Deprecated - removed in Phase 2 |
+| `app/package.json` | **NPM dependencies** - includes @earendil-works/pi-durable |
 
-**Install with:** `pip install -r requirements.txt`
+### Install Steps:
 
-## Notes
+```bash
+# Step 1: Install Python dependencies
+cd /home/hardworker/Documents/code/market-wizard
+python3 -m venv .env    # Creates virtual environment
+source .env/bin/activate
+pip install -r requirements.txt
+
+# Step 2: Install TypeScript/NPM packages (Pi Durable)
+cd app
+npm install   # Installs pi-durable, pi-ai, chord
+npm run build
+
+# Step 3: Run tests and start
+cd ..
+python phase_1_test.py --test-connection    # Verify Python side
+cd app
+npm start                                    # Start TypeScript agent
+```
 
 - The root `package.json` is minimal (only has dotenv dependency)
 - All actual application code lives in `app/`

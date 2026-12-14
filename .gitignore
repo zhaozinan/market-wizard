@@ -1,6 +1,12 @@
 books/
 processed_books
+app/node_modules/
 .env
+*~
+*.py[cod]
+*$py.class
+__.pyc
+
 *.db
 *.sqlite
 .DS_Store

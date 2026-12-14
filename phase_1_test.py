@@ -3,8 +3,8 @@ Phase 1: Vision Proof of Concept - Main Test Script
 Run this to test local Ollama interface and PDF-to-Vision workflow
 
 Usage:
-    python phase_1_test.py --pdf books/sample.pdf
-    python phase_1_test.py --test-connection
+    python3 phase_1_test.py --pdf books/sample.pdf
+    python3 phase_1_test.py --test-connection
 
 Works with local Ollama models (qwen3.5:9b, muse-glimmer)
 """
