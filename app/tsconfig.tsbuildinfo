@@ -1,0 +1,1 @@
+{"root":["./src/agent.ts","./src/chat-support.ts","./src/cli-colors.ts","./src/llama-provider.ts","./src/lock.ts","./src/main.ts","./src/terminal-input.ts","./src/tools.ts"],"version":"5.9.3"}

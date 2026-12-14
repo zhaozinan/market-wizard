@@ -1,0 +1,33 @@
+{
+  "name": "market-wizard-phase2",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Phase 2: Durable Ingestion Pipeline for Market Wizard",
+  "main": "dist/main.js",
+  "bin": {
+    "market-wizard-workflow": "./dist/workflow-runner.js"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=8.0.0"
+  },
+  "scripts": {
+    "build": "tsc --build tsconfig.json",
+    "build:actual": "tsc --build tsconfig.json",
+    "clean": "rm -rf dist node_modules",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "test": "node --loader ts-node/esm src/tests/index.ts",
+    "ingest:workflow": "node dist/extensions/local-ingestion.js",
+    "ingest:local-pdf": "node dist/extensions/local-ingestion.js --workflow ingestBook --input={\"pdf_path\":\"$1\"}",
+    "test:connection": "python ../src/wrappers/python_activity.py --action test-connection"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "^1.6.1",
+    "@earendil-works/pi-ai": "^1.6.1",
+    "@earendil-works/pi-durable": "^1.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}

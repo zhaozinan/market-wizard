@@ -1,0 +1,6 @@
+books/
+processed_books
+.env
+*.db
+*.sqlite
+.DS_Store
