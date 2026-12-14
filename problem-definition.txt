@@ -1,7 +1,21 @@
-i want to build an always-on application using pi durable. i want it to be able to read a few books by an author. i will provide these books in scanned copies, as pdf or as images. i know one option is to use ocr. but pi agent has access to qwen and muse glimmer and deepseek models so i want to use their ability to process the image/pdf if it's better than ocr. what do you think?
+# Market Wizard Application - Problem Definition
 
-this application should read and digest the books and then it will act like this person to do market analysis and stocks screening using the methods provided in the books the app read. the app will then give recommendations for stock investing. produce stock analysis charts; generate reports.
+## Project Overview
+- **Location:** `~/Documents/code/market-wizard`
+- **Goal:** Build an always-on application using Pi Durable for market analysis and stock investing recommendations
 
-i've created folder ~/Documents/code/market-wizard, start from this project folder.
+## Core Functionality
 
-do i need to install pi durable? what steps should i follow? 
+### 1. Book Processing & Reading
+- **Input:** Scanned books (PDF or image formats) by a specific author
+- **Approach:** 
+  - AI-based text extraction (Qwen, Muse Glimmer, DeepSeek models)
+- **Output:** Digest the content of books
+
+### 2. Market Analysis Engine
+Using methods and strategies learned from the digested books, the application will:
+- Perform market analysis
+- Conduct stock screening
+- Generate investment recommendations
+- Create stock analysis charts
+- Produce detailed reports
