@@ -1,5 +1,5 @@
 books/
-processed_books
+processed_books/
 app/node_modules/
 .env
 *~

@@ -4,6 +4,7 @@ import { exec } from "child_process";
 import { promisify } from "util";
 import path from "path";
 const execAsync = promisify(exec);
+const projectRoot = path.resolve(process.cwd(), ".."); // Adjust this path as needed
 export const convertPdfToImages = defineTool({
     name: "convert_pdf_to_images",
     description: "Convert a PDF file to a series of images",
@@ -12,8 +13,9 @@ export const convertPdfToImages = defineTool({
     }),
     execute: async (args, api, context) => {
         try {
-            const scriptPath = path.resolve(process.cwd(), "../src/processors/pdf_to_images.py");
-            const { stdout, stderr } = await execAsync(`python3 ${scriptPath} all --pdf-path ${args.pdf_path}`);
+            const scriptPath = path.join(projectRoot, "src/processors/pdf_to_images.py");
+            const outputDir = path.join(projectRoot, "processed_books/");
+            const { stdout, stderr } = await execAsync(`python3 ${scriptPath} all --pdf-path ${args.pdf_path} --output-dir ${outputDir}`, { cwd: projectRoot });
             return {
                 output: [{ type: "text", text: `Successfully converted PDF to images.\nOutput:\n${stdout}` }]
             };

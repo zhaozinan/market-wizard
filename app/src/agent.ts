@@ -11,6 +11,8 @@ import { openNodeSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite
 import { type ChatSupport, ctx } from "./chat-support.js";
 import { llamaProvider } from "./llama-provider.js";
 import { VisionExtension } from "./tools.js";
+import { CodingTools } from "@earendil-works/pi-durable/tools";
+import path from "node:path";
 
 const SystemPromptExtension = defineExtension({
   name: "system_prompt",
@@ -18,7 +20,7 @@ const SystemPromptExtension = defineExtension({
     section(
       "preamble",
       () =>
-        "You are a helpful AI assistant with access to local vision tools. You can convert PDFs to images and analyze them to extract markdown. Always use the tools when asked to process a PDF. When asked a question about a processed PDF, use the search_knowledge tool to find the answer in the external database.",
+        "You are a helpful AI assistant with access to local filesystem tools (read, write, edit, bash) and vision tools. Do not claim you lack access to local files. You can convert PDFs to images and analyze them to extract markdown. Always use the tools when asked to process a PDF. When asked a question about a processed PDF, use the search_knowledge tool to find the answer in the external database.",
       { tag: false },
     ),
   ],
@@ -77,6 +79,7 @@ export async function setupAgent(
   const { models, model } = configureModels();
   // console.log('DEBUG: model:', model);
   const registry = createRegistry();
+  registry.install(CodingTools);
   registry.install(VisionExtension);
   registry.install(SystemPromptExtension);
 
@@ -94,8 +97,9 @@ export async function setupAgent(
     );
     ui.attach(harness, { model });
 
+    const projectRoot = path.resolve(process.cwd(), "..");
     const root = await harness.root(ctx, {
-      agent: { model, cwd: process.cwd() },
+      agent: { model, cwd: projectRoot },
     });
 
     return { storage, harness, root, model, context: ctx };
