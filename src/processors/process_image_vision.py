@@ -14,7 +14,11 @@ async def main(image_path: str) -> dict:
     """Main function called from tools.ts"""
     
     try:
-        prompt = "Extract the text content from this image as clean Markdown format. Please preserve all text structure, tables, formulas, and code blocks. Output pure markdown only."
+        prompt = ("Extract all content from this image as clean Markdown. Preserve text structure, "
+        "tables (as Markdown tables), formulas (as LaTeX), and code blocks. "
+        "For any chart, graph, diagram, or figure, include a clear description of what it shows "
+        "(title, axes, labels, key values/trends, and main takeaway) and transcribe its data as a "
+        "Markdown table if readable. Output pure markdown only.")
         result = await llm_interface.process_image_with_vision(image_path, prompt)
         
         if result.get('status') == 'success':

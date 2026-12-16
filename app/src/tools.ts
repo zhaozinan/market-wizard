@@ -2,11 +2,14 @@ import { defineTool, defineExtension } from "@earendil-works/pi-durable";
 import { obj, str } from "@earendil-works/pi-schema";
 import { exec } from "child_process";
 import { promisify } from "util";
-import path from "path";
+import path from "node:path";
+import fs from "node:fs";
 
 const execAsync = promisify(exec);
 
-const projectRoot = path.resolve(process.cwd(), ".."); // Adjust this path as needed
+const projectRoot = path.resolve(process.cwd(), "..");
+const venvPython = path.join(projectRoot, ".env", "bin", "python3");
+const pythonBin = process.env.PYTHON_BIN ?? (fs.existsSync(venvPython) ? venvPython : "python3");
 
 export const convertPdfToImages = defineTool({
     name: "convert_pdf_to_images",
@@ -19,7 +22,7 @@ export const convertPdfToImages = defineTool({
         const scriptPath = path.join(projectRoot, "src/processors/pdf_to_images.py");
         const outputDir = path.join(projectRoot, "processed_books/");
         const { stdout, stderr } = await execAsync(
-          `python3 ${scriptPath} all --pdf-path ${args.pdf_path} --output-dir ${outputDir}`,
+          `${pythonBin} ${scriptPath} all --pdf-path ${args.pdf_path} --output-dir ${outputDir}`,
           { cwd: projectRoot },
         );
         return {
@@ -43,8 +46,11 @@ export const analyzeImage = defineTool({
   execute: async (args, api, context) => {
     try {
       // Use a separate Python script instead of embedding code for safety
-      const pythonScript = path.resolve(process.cwd(), "../src/processors/process_image_vision.py");
-      const { stdout, stderr } = await execAsync(`python3 ${pythonScript} --image-path "${args.image_path}"`);
+      const pythonScript = path.join(projectRoot, "src/processors/process_image_vision.py");
+      const { stdout, stderr } = await execAsync(
+        `${pythonBin} ${pythonScript} --image-path "${args.image_path}"`,
+        { cwd: projectRoot },
+      );
 
       if (stdout.trim().startsWith("ERROR:")) {
         return {
@@ -54,12 +60,12 @@ export const analyzeImage = defineTool({
       }
 
       // Save the extracted text to the External SQLite Database via Python
-      const dbScriptPath = path.resolve(process.cwd(), "../src/processors/knowledge_db.py");
+      const dbScriptPath = path.join(projectRoot, "src/processors/knowledge_db.py");
       const safeContent = JSON.stringify(stdout.trim().replace(/"/g, '\\"'));
       // Use single quotes for the query argument and escape single quotes properly
-      const insertCmd = `python3 ${dbScriptPath} insert --source '${args.image_path.replace(/'/g, "\\'")}' --content ${safeContent}`;
+      const insertCmd = `${pythonBin} ${dbScriptPath} insert --source '${args.image_path.replace(/'/g, "\\'")}' --content ${safeContent}`;
 
-      const dbResult = await execAsync(insertCmd);
+      const dbResult = await execAsync(insertCmd, { cwd: projectRoot });
 
       return {
         output: [{ type: "text", text: `Successfully extracted text and saved it to the external database.\nDB Response: ${dbResult.stdout.trim()}` }]
@@ -81,12 +87,12 @@ export const searchKnowledge = defineTool({
   }),
   execute: async (args, api, context) => {
     try {
-      const dbScriptPath = path.resolve(process.cwd(), "../src/processors/knowledge_db.py");
+      const dbScriptPath = path.join(projectRoot, "src/processors/knowledge_db.py");
       // Escape single quotes in the query for safe shell usage
       const escapedQuery = args.query.replace(/"/g, '\\"');
       // Use single quotes around the query argument to prevent most injection issues
-      const searchCmd = `python3 ${dbScriptPath} search --query '${escapedQuery}'`;
-      const { stdout } = await execAsync(searchCmd);
+      const searchCmd = `${pythonBin} ${dbScriptPath} search --query '${escapedQuery}'`;
+      const { stdout } = await execAsync(searchCmd, { cwd: projectRoot });
 
       const hits = JSON.parse(stdout.trim());
 

@@ -1,12 +1,21 @@
+# Databases
 books/
 processed_books/
-app/node_modules/
-.env
-*~
-*.py[cod]
-*$py.class
-__.pyc
-
-*.db
 *.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Node / Typescript
+node_modules/
+app/dist/
+app/data/
+app/.env
+
+# Python
+__pycache__/
+*.pyc
+.env/
+
+# OS
 .DS_Store
