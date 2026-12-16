@@ -34,6 +34,9 @@ market-wizard/
 │   ├── scripts/                 # Build scripts
 │   ├── dist/                    # Built TypeScript output
 │   └── package.json             # NPM dependencies
+├── data/                         # Data storage
+│   └── knowledge/               # External SQLite knowledge database
+│       └── knowledge.db         # Vision LLM extraction results
 ├── src/                         # Python backend scripts
 │   ├── models/                  # LLM integrations (Ollama)
 │   │   └── local_llm_interface.py

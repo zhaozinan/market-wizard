@@ -62,9 +62,12 @@ npm run start
 ```
 market-wizard/
 ├── app/                          # TypeScript Runtime (Pi Durable)
-│   ├── node_modules/             # ✅ npm packages (correct location)
+│   ├── node_modules/             # ✅ npm packages
 │   ├── dist/                     # Build output
 │   └── src/*.ts                  # TypeScript source files
+├── data/                         # Data storage
+│   └── knowledge/                # External SQLite knowledge database
+│       └── knowledge.db          # Vision LLM extraction results
 ├── src/                          # Python Backend Scripts
 │   ├── processors/               # PDF/image processing
 │   ├── models/                   # LLM integrations
@@ -93,6 +96,9 @@ market-wizard/
 │   ├── scripts/                  # Build/run scripts (future)
 │   ├── dist/                     # Compiled JavaScript output
 │   └── package.json              # NPM dependencies: pi-durable, pi-ai, chord
+├── data/                         # Data storage
+│   └── knowledge/                # External SQLite knowledge database
+│       └── knowledge.db          # Vision LLM extraction results
 ├── src/                          # Python backend/scripts
 │   ├── models/                   # LLM integrations (Ollama)
 │   │   └── local_llm_interface.py
@@ -100,7 +106,7 @@ market-wizard/
 │   │   ├── pdf_to_images.py      # PDF converter to PNG images
 │   │   ├── process_image_vision.py  # Image analysis with Vision LLM
 │   │   ├── vision_llm_tester.py  # Vision testing & comparison (moved from root)
-│   │   └── knowledge_db.py      # SQLite knowledge store operations
+│   │   └── knowledge_db.py       # SQLite knowledge store operations
 │   ├── analyzers/                # Stock analysis tools (Phase 2+)
 │   ├── charts/                   # Chart generation (Phase 2+)
 │   ├── reports/                  # Report generation (Phase 2+)

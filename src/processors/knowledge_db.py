@@ -5,8 +5,8 @@ import json
 import time
 from pathlib import Path
 
-# Database file will be created in the root of the project
-DB_PATH = Path(__file__).parent.parent.parent / "knowledge.db"
+# Database file will be created in data/knowledge/ subdirectory for better organization
+DB_PATH = Path(__file__).parent.parent.parent / "data" / "knowledge" / "knowledge.db"
 
 
 def get_connection():
