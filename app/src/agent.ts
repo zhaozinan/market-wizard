@@ -11,6 +11,7 @@ import { openNodeSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite
 import { type ChatSupport, ctx } from "./chat-support.js";
 import { llamaProvider } from "./llama-provider.js";
 import { VisionExtension } from "./tools.js";
+import { MarketExtension } from "./market-tools.js";
 import { CodingTools } from "@earendil-works/pi-durable/tools";
 import path from "node:path";
 
@@ -81,6 +82,7 @@ export async function setupAgent(
   const registry = createRegistry();
   registry.install(CodingTools);
   registry.install(VisionExtension);
+  registry.install(MarketExtension);
   registry.install(SystemPromptExtension);
 
   const storage = await openNodeSqliteStorage(ui.databasePath);

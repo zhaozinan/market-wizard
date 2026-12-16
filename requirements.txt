@@ -33,6 +33,10 @@ aiofiles>=0.8.0
 
 # Stock API (yfinance for free data)
 yfinance>=0.2.36
+six>=1.16.0  # mplfinance dependency
+
+# Advanced charting
+mplfinance>=0.12.9b7
 
 # Scheduling
 schedule>=1.2.0

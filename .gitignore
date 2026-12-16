@@ -1,6 +1,7 @@
 # Databases
 books/
 processed_books/
+charts/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
@@ -11,6 +12,9 @@ node_modules/
 app/dist/
 app/data/
 app/.env
+app/tsconfig.tsbuildinfo
+app/dist/agent.js
+app/dist/agent.js.map
 
 # Python
 __pycache__/
@@ -19,3 +23,5 @@ __pycache__/
 
 # OS
 .DS_Store
+
+

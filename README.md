@@ -49,6 +49,7 @@ npm run start
 
 ## Scripts Available
 
+### Node.js Scripts (TypeScript)
 | Command | Description |
 |---------|-------------|
 | `npm run build` | Build TypeScript to JavaScript in dist/ |
@@ -57,7 +58,22 @@ npm run start
 | `npm run test` | Run tests (requires ts-node) |
 | `npm run test:connection` | Test Python activity connection |
 
-## Project Structure
+### Python CLI Commands
+| Command | Description |
+|---------|-------------|
+| `python3 cli.py download --symbol AAPL --start 2024-01-01 --end 2025-01-01` | Download daily OHLCV data for AAPL |
+| `python3 cli.py test-elliott-wave --symbol AAPL --start 2024-01-01 --end 2025-01-01` | Run Elliott Wave impulse analysis and generate chart |
+| `python3 cli.py analyze --symbol TSLA --output report.html` | Analyze stock with custom parameters |
+
+### Agent Commands (via app)
+| Command | Description |
+|---------|-------------|
+| `convert pdf to images: books/sample.pdf` | Convert PDF pages to PNG images |
+| `analyze image: processed_books/sample_images/page_0001.png` | Analyze image using Vision LLM |
+| `search knowledge: valuation criteria for stocks` | Search knowledge database |
+| `ingest 1 year of daily data for AAPL, run an elliott wave impulse study and generate chart` | Full Elliott Wave analysis workflow |
+
+## Elliott Wave Analysis Architecture
 
 ```
 market-wizard/
@@ -65,13 +81,24 @@ market-wizard/
 │   ├── node_modules/             # ✅ npm packages
 │   ├── dist/                     # Build output
 │   └── src/*.ts                  # TypeScript source files
+│       └── elliott-wave.ts       # Elliott Wave analysis agent integration
 ├── data/                         # Data storage
-│   └── knowledge/                # External SQLite knowledge database
-│       └── knowledge.db          # Vision LLM extraction results
+│   ├── knowledge/                # External SQLite knowledge database
+│   │   └── knowledge.db          # Vision LLM extraction results
+│   └── market-data/              # Stock data storage
+│       └── daily_data/           # Daily OHLCV data (CSV)
 ├── src/                          # Python Backend Scripts
 │   ├── processors/               # PDF/image processing
 │   ├── models/                   # LLM integrations
-│   ├── analyzers/, charts/, reports/, services/  # Future features
+│   ├── market/                   # Elliott Wave Analysis Core
+│   │   ├── wave_detection.py     # Pattern recognition algorithms
+│   │   ├── wave_classification.py # Impulse vs corrective classification
+│   │   ├── chart_generator.py    # Chart visualization
+│   │   └── cli.py               # Command-line interface
+│   ├── analyzers/                # Stock analysis tools (Phase 2+)
+│   ├── charts/                   # Chart generation (Phase 2+)
+│   ├── reports/                  # Report generation (Phase 2+)
+│   ├── services/                 # API endpoints (Phase 3+)
 ├── .env/                         # ✅ Python virtual environment
 │   └── bin/activate
 ├── requirements.txt              # Python dependencies ONLY
@@ -80,7 +107,8 @@ market-wizard/
     ├── README.md                 # Project overview
     ├── WORKFLOW_DOCUMENTATION.md # Architecture docs
     └── BUG_FIXES_SUMMARY.md      # Bug tracking
-
+```
+```
 ```
 market-wizard/
 ├── app/                          # TypeScript runtime application
@@ -125,11 +153,15 @@ market-wizard/
 
 ## Available Tools
 
-Available Tools:
+### Vision & Processing Tools
 ----------------
 1. convert_pdf_to_images - Converts PDF to individual PNG images for vision processing
 2. analyze_image          - Analyzes image using Vision LLM (qwen3.5:9b) and saves to SQLite
 3. search_knowledge       - Searches external knowledge database for relevant pages
+
+### Elliott Wave Analysis Tools
+----------------
+4. elliott_wave_analysis  - Performs technical analysis of stock data to identify Elliott wave patterns (impulse, corrective)
 
 Usage Examples:
 ---------------
@@ -141,6 +173,12 @@ Usage Examples:
 
 # Search for knowledge
 > search knowledge: how does Mark Minervini evaluate stocks
+
+# Elliott Wave Analysis - Test Command
+> python3 cli.py test-elliott-wave --symbol AAPL --start-date 2024-01-01 --end-date 2025-01-01
+
+# Agent Prompt for Elliott Wave Testing
+> ingest 1 year of daily data for AAPL, run an elliott wave impulse study and generate chart
 ```
 
 ## Configuration
@@ -208,8 +246,8 @@ Check that PyMuPDF and pdf2image dependencies are installed in the Python enviro
 ## Phase Roadmap
 
 - [x] **Phase 1**: Vision Proof of Concept - PDF to images + Vision LLM extraction ✓
-- [ ] **Phase 2**: Batch image analysis for entire books
-- [ ] **Phase 3**: Add stock analysis tools (valuation, technical indicators)
+- [x] **Phase 2**: Elliott Wave Analysis Tools - Impulse & corrective pattern detection
+- [ ] **Phase 3**: Batch image analysis for entire books
 - [ ] **Phase 4**: Generate investment reports and recommendations
 - [ ] **Phase 5**: Deploy as API service with web UI
 
